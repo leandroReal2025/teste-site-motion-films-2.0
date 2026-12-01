@@ -26,6 +26,7 @@ body {
   min-height: 100dvh; /* Usa altura mínima dinâmica, sem travar a rolagem */
   overflow-x: hidden; /* Bloqueia apenas a rolagem lateral indesejada */
   display: flow-root;
+  position: relative;
 }
 body::after {
   background: linear-gradient(180deg, rgba(11, 6, 3, 0) 0%, rgba(11, 6, 3, 0.9) 100%);
