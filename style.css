@@ -13,26 +13,29 @@
   box-sizing: border-box;
 }
 
-html {
-  min-height: 100%;
-  background-color: #0b0603; /* Garante que não haja fundo branco atrás */
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background-color: #0b0603; /* Pinta a aba do navegador e evita flashes brancos */
+  color: var(--text);
+  font-family: "Montserrat", sans-serif;
+  overflow-x: hidden;
 }
 
-body {
-  /* O gradiente fica por cima da imagem e acompanha exatamente o tamanho dela */
+/* Cria uma camada de fundo independente que preenche 100% da tela sem bugar o scroll */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0; /* Equivalente a top: 0; right: 0; bottom: 0; left: 0; */
   background-image: 
     linear-gradient(180deg, rgba(11, 6, 3, 0) 55%, rgba(11, 6, 3, 0.9) 100%),
     url("img/fundo.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  background-attachment: scroll;
-  color: var(--text);
-  font-family: "Montserrat", sans-serif;
-  margin: 0;
-  min-height: 100dvh;
-  overflow-x: hidden;
-  display: flow-root;
+  z-index: -1;
+  pointer-events: none;
 }
 
 a {
