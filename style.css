@@ -14,16 +14,17 @@
 }
 
 body {
+  background-color: #121212; /* Coloque a cor predominante do seu fundo aqui para tirar a aba branca */
   background-image: url("img/fundo.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+  background-attachment: scroll;
   color: var(--text);
   font-family: "Montserrat", sans-serif;
   margin: 0;
-  height: 100vh;
-  overflow: hidden;
-  background-attachment: scroll;
+  min-height: 100dvh; /* Usa altura mínima dinâmica, sem travar a rolagem */
+  overflow-x: hidden; /* Bloqueia apenas a rolagem lateral indesejada */
   display: flow-root;
 }
 body::after {
