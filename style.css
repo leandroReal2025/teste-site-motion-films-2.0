@@ -1,0 +1,290 @@
+:root {
+  --bg: #0b0603;
+  --brown: #4a2a14;
+  --brown-dark: #1b0f08;
+  --gold: #d9a05b;
+  --gold-light: #f6d29b;
+  --text: #fff4e2;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background-image: url("img/fundo.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: var(--text);
+  font-family: "Montserrat", sans-serif;
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flow-root;
+}
+body::after {
+  background: linear-gradient(180deg, rgba(11, 6, 3, 0) 0%, rgba(11, 6, 3, 0.9) 100%);
+  content: "";
+  height: 45%;
+  left: 0;
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  z-index: -1;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Página */
+.page {
+  height: calc(100vh - 80px);
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 40px 25%;
+  gap: 10px;
+}
+
+/* Marca */
+.brand {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.brand__logo {
+  color: var(--gold);
+  height: 34px;
+  width: 42px;
+}
+
+.brand__name {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.brand__tagline {
+  font-size: 0.6rem;
+  letter-spacing: 0.45em;
+  margin: 0;
+  opacity: 0.85;
+  padding-bottom: 4px;
+  position: relative;
+  text-transform: uppercase;
+}
+
+.brand__tagline::after {
+  background: var(--gold);
+  bottom: 0;
+  content: "";
+  height: 1px;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 70px;
+}
+
+/* Título */
+.hero {
+  text-align: center;
+}
+
+.hero__text {
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  line-height: 1.9;
+  margin: 10px 0 0 0;
+  opacity: 0.9;
+  text-shadow: 0 0 13px #000;
+  text-transform: uppercase;
+}
+
+.hero__title {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2.6rem, 12vw, 4.5rem);
+  font-style: italic;
+  font-weight: 400;
+  margin: 0;
+  text-shadow: 0 0 13px #000;
+  line-height: 1.1;
+}
+
+.icones {
+    display: none;
+}
+
+/* Serviços */
+.services {
+  align-items: flex-start;
+  display: flex;
+  justify-content: center;
+  margin-top: 0;
+  width: 100%;
+}
+
+.services__icon {
+  color: var(--gold-light);
+  height: 34px;
+  width: 34px;
+}
+
+.services__item {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 6px;
+  text-align: center;
+}
+
+.services__item + .services__item {
+  border-left: 1px solid rgba(217, 160, 91, 0.35);
+}
+
+.services__label {
+  font-size: 0.5rem;
+  letter-spacing: 0.15em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+/* Botões */
+.links {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0;
+  width: 60%;
+  gap: 10px;
+}
+
+.links__button {
+  align-items: center;
+  background: rgba(27, 15, 8, 0.7);
+  border: 1.5px solid rgba(217, 160, 91, 0.75);
+  border-radius: 999px;
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  min-height: 62px;
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.links__button:hover,
+.links__button:focus-visible {
+  background: linear-gradient(180deg, #5a3519 0%, var(--brown) 45%, var(--brown-dark) 100%);
+  border-color: var(--gold-light);
+  box-shadow:
+    0 0 18px rgba(246, 210, 155, 0.45),
+    inset 0 0 14px rgba(246, 210, 155, 0.25);
+  outline: none;
+}
+
+.links__icon {
+  align-items: center;
+  border-right: 1px solid rgba(217, 160, 91, 0.5);
+  display: flex;
+  height: 28px;
+  justify-content: center;
+}
+
+.links__icon svg {
+  height: 30px;
+  width: 30px;
+}
+
+.links__text {
+  font-size: 0.7em;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  padding-left: 0.25em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Rodapé */
+.footer {
+  text-align: center;
+  align-items: center;
+  display: flex;
+  font-size: 0.7rem;
+  gap: 22px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+}
+
+.footer::before,
+.footer::after {
+  background: var(--gold);
+  content: "";
+  height: 1px;
+  width: 56px;
+}
+
+@media screen and (max-width: 768px) {
+  .page {
+    margin: 40px 15%;
+  }
+  .links {
+    width: 70%;
+  }
+  .links-text {
+    font-size: 0.7em;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .brand {
+    gap: 4px;
+  }
+  .brand__name {
+    font-size: 1.2em;
+  }
+  .hero__title {
+    font-size: 2.4em;
+  }
+  .hero__text {
+    font-size: 0.5em;
+  }
+  .links__button {
+    grid-template-columns: 60px 1fr;
+    min-height: 50px;
+  }
+
+  .links__text {
+    font-size: 0.6em;
+  }
+  .links {
+    width: 90%;
+    gap: 5px;
+  }
+  .page {
+    margin: 20px 15%;
+    justify-content: space-between;
+    height: calc(100vh - 40px);
+  }
+  .services__label {
+    font-size: 0.3em;
+  }
+  .services__icon {
+    width: 28px;
+    height: 28px;
+  }
+}
