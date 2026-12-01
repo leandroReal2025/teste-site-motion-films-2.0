@@ -23,6 +23,7 @@ body {
   margin: 0;
   height: 100vh;
   overflow: hidden;
+  background-attachment: scroll;
   display: flow-root;
 }
 body::after {
